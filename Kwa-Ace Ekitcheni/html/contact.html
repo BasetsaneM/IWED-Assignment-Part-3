@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <title>Contact - Kwa-Ace eKitcheni</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+ </head>
+
+ <body>
+
+    <nav> 
+        <a href="index.html">HomePage</a>
+        <a href="gallery.html">Images</a>
+        <a href="about.html">About Us</a>
+        <a href="products_services.html">Our Menu</a>
+        <a href="contact.html">Visit Us</a>
+    </nav>
+
+<div class="container">
+   <h1>Visit Us</h1>
+    <p style="text-align: center; margin-bottom: 2rem;">Find us in the heart of Khayelitsha for a great time!</p>
+   
+    
+   <div class="contact-grid">
+      <div class="contact-info">
+      <p><strong>Address:</strong> 56 Phakamani Rd, Khayelitsha, Cape Town 7784</p>
+      <p><strong>Hours: </strong>Mon - Sun 10:30 AM - 21:00 PM</p>
+      <p><strong>Orders:</strong> 087 729 8326 | 068 119 7372 | 068 161 7942</p>
+      <p><strong>Social Media:</strong><br>
+      Facebook: Kwa Ace Ekitcheni<br>
+      Instagram: @kwaaceekitcheni</p>
+      </div>
+   </div>
+
+   <div class="embedded-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3306.220520583579!2d18.662451975515946!3d-34.03821397316227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc49266dc1a659%3A0x867231f1b287fa3e!2sKwa%20Ace%20EKitcheni!5e0!3m2!1sen!2sza!4v1776897118469!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p style="text-align: center; margin-top: 0.5rem; color: sienna;">158 Phakamani Rd, Khayelitsha, Cape Town, 7784</p>
+   </div>
+
+   <div class="form-container">
+      <h3>Make a Reservation</h3>
+      <form action="#" method="post">
+         <div class="form-group">
+            <label for="res-name">Full Name</label>
+            <input type="text" id="res-name" required>
+         </div><br>
+
+         <div class="form-group">
+            <label for="res-phone">Phone Number</label>
+            <input type="tel" id="res-phone" required>
+         </div><br>
+
+         <div class="form-group">
+           <label for="res-date">Preferred Date</label>
+           <input type="date" id="res-date" required>
+         </div><br>
+
+         <div class="form-group">
+            <label for="res-time">Preferred Time</label>
+            <input type="time" id="res-time" required>
+         </div><br>
+
+      
+         <div class="form-group">
+            <label for="res-people">Number of People</label>
+            <select id="res-people">
+               <option>1-2 people</option>
+               <option>3-4 people</option>
+               <option>5-6 people</option>
+               <option>7+ people</option>
+            </select>
+         </div>
+
+         <div class="form-group">
+            <label for="message">Special Requests (Allergies, Occasion, etc.)</label>
+            <textarea id="message" rows="3"></textarea>
+         </div><br>
+
+            <button type="submit">Book My Table</button>
+            <div id="reservationSuccess" class="form-success" style="display:none;">✅Thank you! Your reservation has been recived. We'll contact you shortly.</div>
+      </form>
+      </div>
+
+    <footer>
+        <p>&copy; 2026 Kwa-Ace eKitcheni - Come visit us in Khayelitsha!</p>
+    </footer>
+    
+    <script src="../javascript/js/main.js"></script>
+
+ </body>
+ </html> 

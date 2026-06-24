@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <title> Gallery - Kwa-Ace eKitcheni</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">HomePage</a>
+        <a href="gallery.html">Images</a>
+        <a href="about.html">About Us</a>
+        <a href="products_services.html">Our Menu</a>
+        <a href="contact.html">Visit Us</a>
+    </nav>
+
+<div class="container">
+     <h1>Our Gallery</h1>
+     <p style="text-align: center;margin-bottom: 1.5rem;">Click on any image to view the slideshow</p>
+     <div class="gallery-grid">
+       <img src="../images/products image 1.jpg" alt="Gallery" onclick="openSlideshow(0)" class="gallery-thumbnail">
+       <img src="../images/products image 3.jpg" alt="Gallery" onclick="openSlideshow(1)" class="gallery-thumbnail">
+       <img src="../images/products image 4.jpg" alt="Gallery" onclick="openSlideshow(2)" class="gallery-thumbnail">
+       <img src="../images/products image 5.jpg" alt="Gallery" onclick="openSlideshow(3)" class="gallery-thumbnail">
+     </div>
+</div> 
+
+<div class="gallery-grid" style="margin-top: 1.5rem;">
+    <img src="../images/products image 6.png" alt="Gallery" onclick="openSlideshow(4)" class="gallery-thumbnail">
+    <img src="..//images/products image 7.png" alt="Gallery" onclick="openSlideshow(5)" class="gallery-thumbnail">
+    <img src="..//images/products image 8.png" alt="Gallery" onclick="openSlideshow(6)" class="gallery-thumbnail">
+    <img src="..//images/products image 9.png" alt="Gallery" onclick="openSlideshow(7)" class="gallery-thumbnail">
+    <img src="..//images/products image 10.png" alt="Gallery" onclick="openSlideshow(8)" class="gallery-thumbnail">
+    <img src="..//images/products image 11.png" alt="Gallery" onclick="openSlideshow(9)" class="gallery-thumbnail">
+</div>
+
+<!-- ============================================ -->
+    <!-- LIGHTBOX SLIDESHOW MODAL -->
+    <!-- ============================================ -->
+    <div id="lightboxModal" class="lightbox-modal">
+        <!-- Close Button -->
+        <span class="lightbox-close" onclick="closeSlideshow()">&times;</span>
+        
+        <!-- Slideshow Container -->
+        <div class="lightbox-container">
+            <!-- Main Image -->
+            <img class="lightbox-content" id="lightboxImage">
+            
+            <!-- Navigation Arrows -->
+            <button class="lightbox-prev" onclick="changeImage(-1)">&#10094;</button>
+            <button class="lightbox-next" onclick="changeImage(1)">&#10095;</button>
+            
+            <!-- Image Counter -->
+            <div class="lightbox-counter" id="lightboxCounter">Image 1 of 4</div>
+            
+            <!-- Caption -->
+            <div class="lightbox-caption" id="lightboxCaption">Delicious African Dish</div>
+        </div>
+    </div>
+
+
+<footer>
+    <p>&copy;2026 Kwa-Ace eKitcheni - See our delicious dishes</p>
+</footer>
+
+<!-- ============================================ -->
+    <!-- JAVASCRIPT - LIGHTBOX SLIDESHOW -->
+    <!-- ============================================ -->
+    <script>
+        // ============================================
+        // IMAGE DATA - Store all image information
+        // ============================================
+        var galleryImages = [
+            {
+                src: '../images/products image 1.jpg',
+                alt: 'Delicious African dish served at Kwa-Ace eKitcheni restaurant',
+                caption: 'Delicious African Dish'
+            },
+            {
+                src: '../images/products image 2.jpg',
+                alt: 'Traditional African cuisine plate at Kwa-Ace eKitcheni',
+                caption: 'Traditional African Cuisine'
+            },
+            {
+                src: '../images/products image 3.jpg',
+                alt: 'Mouth-watering African meal at Kwa-Ace eKitcheni',
+                caption: 'Mouth-watering Meal'
+            },
+            {
+                src: '../images/products image 4.jpg',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 5.jpg',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 6.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 7.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 8.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 9.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 10.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            },
+            {
+                src: '../images/products image 11.png',
+                alt: 'Authentic African flavours served at Kwa-Ace eKitcheni',
+                caption: 'Authentic African Flavours'
+            }
+        ];
+
+        // Current image index
+        var currentIndex = 0;
+
+        // OPEN SLIDESHOW
+        function openSlideshow(index) {
+            currentIndex = index;
+            updateLightbox();
+            
+            var modal = document.getElementById('lightboxModal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            console.log('Slideshow opened at image ' + (index + 1));
+        }
+
+        
+        // CLOSE SLIDESHOW
+         
+        function closeSlideshow() {
+            var modal = document.getElementById('lightboxModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            console.log('Slideshow closed');
+        }
+
+        // CHANGE IMAGE (Navigate slideshow)
+        function changeImage(direction) {
+            currentIndex = currentIndex + direction;
+            
+            if (currentIndex >= galleryImages.length) {
+                currentIndex = 0;
+            }
+            if (currentIndex < 0) {
+                currentIndex = galleryImages.length - 1;
+            }
+            
+            updateLightbox();
+            console.log('Navigated to image ' + (currentIndex + 1));
+        }
+
+        // UPDATE LIGHTBOX DISPLA
+        function updateLightbox() {
+            var imageData = galleryImages[currentIndex];
+            
+            var lightboxImg = document.getElementById('lightboxImage');
+            lightboxImg.src = imageData.src;
+            lightboxImg.alt = imageData.alt;
+            
+            document.getElementById('lightboxCaption').textContent = imageData.caption;
+            document.getElementById('lightboxCounter').textContent = 'Image ' + (currentIndex + 1) + ' of ' + galleryImages.length;
+        }
+
+        // KEYBOARD SHORTCUTS
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSlideshow();
+            }
+            if (event.key === 'ArrowLeft') {
+                changeImage(-1);
+            }
+            if (event.key === 'ArrowRight') {
+                changeImage(1);
+            }
+        });
+
+        // CLOSE WHEN CLICKING OUTSIDE THE IMAGE
+        document.getElementById('lightboxModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSlideshow();
+            }
+        });
+
+        // CONSOLE MESSAGE
+        console.log('Gallery Lightbox Slideshow loaded');
+        console.log('Total images: ' + galleryImages.length);
+        console.log('Use arrows (← →) or keyboard to navigate');
+    </script>
+
+</body>
+</html>
